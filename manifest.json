@@ -3,8 +3,8 @@
     "short_name": "TAVL",
     "start_url": "./index.html",
     "display": "standalone",
-    "background_color": "#ffffff",
-    "theme_color": "#0f172a",
+    "background_color": "#0a0c13",
+    "theme_color": "#0a0c13",
     "description": "Outil d'analyse locale pour les relevés TAVL",
     "icons": [
         {

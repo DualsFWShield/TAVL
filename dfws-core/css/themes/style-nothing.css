@@ -1,0 +1,502 @@
+/* ==========================================================================
+   DFWS-Core — Interface Style: Nothing OS
+   Radical reduction, dot-matrix display headings, monochrome surface steps
+   (#000000 / #121212 / #1A1A1A), 1px crisp borders, zero shadows/blur,
+   and authentic #D71920 red on [data-dfws-preset="nothing"] while preserving
+   --dfws-accent for other presets or custom colors.
+   ========================================================================== */
+
+@keyframes dfws-glyph-pulse {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.25;
+    }
+}
+
+:root[data-dfws-style="nothing"] {
+    /* Surface steps & borders (preserve --dfws-accent from active preset/custom) */
+    --dfws-bg: #000000;
+    --dfws-bg-elevated: #0a0a0a;
+    --dfws-surface: #121212;
+    --dfws-surface-hover: #1f1f1f;
+    --dfws-surface-2: #1A1A1A;
+    --dfws-surface-glass: #000000;
+    --dfws-border: #262626;
+    --dfws-border-strong: #333333;
+    --dfws-text: #ffffff;
+    --dfws-text-secondary: rgba(255, 255, 255, 0.7);
+    --dfws-text-muted: rgba(255, 255, 255, 0.45);
+
+    /* Authentic Nothing OS Fonts */
+    --dfws-font-display: "NDot55", "NDot57", "Doto", "Space Mono", ui-monospace, monospace;
+    --dfws-font-main: "NType82", "NType 82", "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
+    --dfws-font-mono: "NType 82 Mono", "Space Mono", "JetBrains Mono", ui-monospace, monospace;
+
+    /* Zero shadows */
+    --dfws-shadow-sm: none;
+    --dfws-shadow-md: none;
+    --dfws-shadow-lg: none;
+}
+
+:root[data-dfws-style="nothing"][data-dfws-scheme="light"] {
+    --dfws-bg: #FFFFFF;
+    --dfws-bg-elevated: #FAFAFA;
+    --dfws-surface: #F5F5F5;
+    --dfws-surface-hover: #E2E2E2;
+    --dfws-surface-2: #EAEAEA;
+    --dfws-surface-glass: #FFFFFF;
+    --dfws-border: #D4D4D4;
+    --dfws-border-strong: #A3A3A3;
+    --dfws-text: #000000;
+    --dfws-text-secondary: #555555;
+    --dfws-text-muted: #777777;
+}
+
+/* Authentic Nothing OS Signal Red on Nothing Preset */
+:root[data-dfws-style="nothing"][data-dfws-preset="nothing"] {
+    --dfws-accent: #D71920;
+    --dfws-accent-secondary: #ffffff;
+    --dfws-accent-contrast: #ffffff;
+    --dfws-accent-soft: rgba(215, 25, 32, 0.16);
+    --dfws-danger: #D71920;
+}
+
+:root[data-dfws-style="nothing"][data-dfws-preset="nothing"][data-dfws-scheme="light"] {
+    --dfws-accent: #D71920;
+    --dfws-accent-secondary: #000000;
+    --dfws-accent-contrast: #ffffff;
+    --dfws-accent-soft: rgba(215, 25, 32, 0.12);
+    --dfws-danger: #D71920;
+}
+
+:root[data-dfws-style="nothing"] .dfws-app {
+    background: var(--dfws-bg) !important;
+    background-image: none !important;
+    color: var(--dfws-text);
+    font-family: var(--dfws-font-main);
+}
+
+:root[data-dfws-style="nothing"] .dfws-main {
+    position: relative;
+    z-index: var(--dfws-z-base);
+}
+
+/* Strip shadows and backdrop filters globally within Nothing OS style */
+:root[data-dfws-style="nothing"] .dfws-topbar,
+:root[data-dfws-style="nothing"] .dfws-bottombar,
+:root[data-dfws-style="nothing"] .dfws-search,
+:root[data-dfws-style="nothing"] .dfws-search--floating,
+:root[data-dfws-style="nothing"] .dfws-card,
+:root[data-dfws-style="nothing"] .dfws-settings-section,
+:root[data-dfws-style="nothing"] .dfws-modal,
+:root[data-dfws-style="nothing"] .dfws-switcher,
+:root[data-dfws-style="nothing"] .dfws-switcher-item,
+:root[data-dfws-style="nothing"] .dfws-toast,
+:root[data-dfws-style="nothing"] .dfws-btn,
+:root[data-dfws-style="nothing"] .dfws-input,
+:root[data-dfws-style="nothing"] .dfws-select,
+:root[data-dfws-style="nothing"] .dfws-textarea,
+:root[data-dfws-style="nothing"] .dfws-pill,
+:root[data-dfws-style="nothing"] .dfws-badge,
+:root[data-dfws-style="nothing"] .dfws-segmented,
+:root[data-dfws-style="nothing"] .dfws-preset-btn,
+:root[data-dfws-style="nothing"] .dfws-color-chip {
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Dot-Matrix Topbar Texture & Floating Monochrome Chrome
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="nothing"] .dfws-topbar {
+    background-color: var(--dfws-bg) !important;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.16) 1px, transparent 1px) !important;
+    background-size: 8px 8px !important;
+    border: 1px solid var(--dfws-border) !important;
+}
+
+:root[data-dfws-style="nothing"][data-dfws-scheme="light"] .dfws-topbar {
+    background-image: radial-gradient(circle, rgba(0, 0, 0, 0.14) 1px, transparent 1px) !important;
+}
+
+:root[data-dfws-style="nothing"] .dfws-bottombar {
+    background: var(--dfws-bg) !important;
+    border: 1px solid var(--dfws-border) !important;
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="nothing"] .dfws-search--floating {
+    background: var(--dfws-surface) !important;
+    border: 1px solid var(--dfws-border) !important;
+    border-radius: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Navigation Pill & Items (Crisp Indicator + Pulsing Glyph Dot)
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="nothing"] .dfws-nav-pill,
+:root[data-dfws-style="nothing"] .dfws-sliding-pill {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border-strong);
+    border-radius: var(--dfws-radius-pill);
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+:root[data-dfws-style="nothing"] .dfws-segmented .dfws-sliding-pill {
+    background: var(--dfws-accent);
+    border: none;
+    border-radius: 9px;
+}
+
+:root[data-dfws-style="nothing"] .dfws-nav-item {
+    color: var(--dfws-text-secondary);
+    font-family: var(--dfws-font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="nothing"] .dfws-nav-item.is-active,
+:root[data-dfws-style="nothing"] .dfws-nav-item.is-pill-hover {
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="nothing"] .dfws-nav-item.is-active::after {
+    content: "";
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--dfws-accent);
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: dfws-glyph-pulse 2s linear infinite;
+}
+
+/* --------------------------------------------------------------------------
+   Dot-Matrix Display Headings & Glyph Pulse Dot
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="nothing"] h1,
+:root[data-dfws-style="nothing"] h2,
+:root[data-dfws-style="nothing"] .dfws-brand-text,
+:root[data-dfws-style="nothing"] .dfws-brand-name,
+:root[data-dfws-style="nothing"] .dfws-card-title,
+:root[data-dfws-style="nothing"] .dfws-modal-title,
+:root[data-dfws-style="nothing"] .dfws-switcher-title,
+:root[data-dfws-style="nothing"] .dfws-settings-section-title {
+    font-family: var(--dfws-font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="nothing"] .dfws-brand-text::after {
+    display: none;
+}
+
+:root[data-dfws-style="nothing"] .dfws-brand-name::after,
+:root[data-dfws-style="nothing"] .dfws-card-title::after {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-left: 7px;
+    border-radius: 50%;
+    background: var(--dfws-accent);
+    vertical-align: middle;
+    animation: dfws-glyph-pulse 2s linear infinite;
+}
+
+/* Tabular Monospace Eyebrows, Labels, Pills & Badges */
+:root[data-dfws-style="nothing"] .dfws-card-eyebrow,
+:root[data-dfws-style="nothing"] .dfws-pill,
+:root[data-dfws-style="nothing"] .dfws-badge,
+:root[data-dfws-style="nothing"] .dfws-nav-label,
+:root[data-dfws-style="nothing"] .dfws-segmented-btn,
+:root[data-dfws-style="nothing"] .dfws-btn,
+:root[data-dfws-style="nothing"] .dfws-preset-btn {
+    font-family: var(--dfws-font-mono);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-variant-numeric: tabular-nums;
+}
+
+:root[data-dfws-style="nothing"] .dfws-card-eyebrow {
+    color: var(--dfws-text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Cards & Modular Surfaces
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="nothing"] .dfws-card,
+:root[data-dfws-style="nothing"] .dfws-settings-section {
+    background: var(--dfws-surface);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-card);
+}
+
+:root[data-dfws-style="nothing"] .dfws-card--interactive {
+    transition:
+        opacity var(--dfws-duration-fast) cubic-bezier(0.2, 0, 0, 1),
+        border-color var(--dfws-duration-fast) cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-dfws-style="nothing"] .dfws-card--interactive:hover {
+    transform: none !important;
+    border-color: var(--dfws-text) !important;
+    background: var(--dfws-surface) !important;
+}
+
+:root[data-dfws-style="nothing"] .dfws-card-header {
+    border-bottom: 1px solid var(--dfws-border);
+}
+
+/* Nested cards inside cards/modals/sections step to --dfws-surface-2 */
+:root[data-dfws-style="nothing"] .dfws-card .dfws-card,
+:root[data-dfws-style="nothing"] .dfws-modal .dfws-card,
+:root[data-dfws-style="nothing"] .dfws-modal .dfws-settings-section {
+    background: var(--dfws-surface-2);
+    border-color: var(--dfws-border);
+}
+
+/* --------------------------------------------------------------------------
+   Hardware Pills, Badges, Buttons & Inputs
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="nothing"] .dfws-pill,
+:root[data-dfws-style="nothing"] .dfws-badge {
+    background: var(--dfws-bg);
+    border: 1px solid var(--dfws-border);
+    color: var(--dfws-text-secondary);
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="nothing"] .dfws-pill--accent,
+:root[data-dfws-style="nothing"] .dfws-pill--active,
+:root[data-dfws-style="nothing"] .dfws-badge--accent {
+    background: var(--dfws-accent-soft);
+    border-color: var(--dfws-accent);
+    color: var(--dfws-accent);
+}
+
+:root[data-dfws-style="nothing"] .dfws-badge--dot::before {
+    background: var(--dfws-accent);
+}
+
+:root[data-dfws-style="nothing"] .dfws-btn {
+    border-radius: var(--dfws-radius-pill);
+    transition:
+        opacity var(--dfws-duration-fast) cubic-bezier(0.2, 0, 0, 1),
+        border-color var(--dfws-duration-fast) cubic-bezier(0.2, 0, 0, 1);
+}
+
+:root[data-dfws-style="nothing"] .dfws-btn--primary {
+    background: var(--dfws-text);
+    color: var(--dfws-bg);
+    border: 1px solid var(--dfws-text);
+    font-weight: 700;
+}
+
+:root[data-dfws-style="nothing"] .dfws-btn--primary:hover {
+    opacity: 0.84;
+    transform: none !important;
+}
+
+:root[data-dfws-style="nothing"] .dfws-btn--secondary,
+:root[data-dfws-style="nothing"] .dfws-btn--icon {
+    background: transparent;
+    color: var(--dfws-text);
+    border: 1px solid var(--dfws-border);
+}
+
+:root[data-dfws-style="nothing"] .dfws-btn--secondary:hover,
+:root[data-dfws-style="nothing"] .dfws-btn--icon:hover {
+    border-color: var(--dfws-text);
+    opacity: 0.85;
+    transform: none !important;
+}
+
+:root[data-dfws-style="nothing"] .dfws-btn--ghost {
+    background: transparent;
+    color: var(--dfws-text-secondary);
+    border: 1px solid transparent;
+}
+
+:root[data-dfws-style="nothing"] .dfws-btn--ghost:hover {
+    color: var(--dfws-text);
+    border-color: var(--dfws-border);
+}
+
+:root[data-dfws-style="nothing"] .dfws-btn--danger {
+    background: var(--dfws-accent);
+    border: 1px solid var(--dfws-accent);
+    color: var(--dfws-accent-contrast);
+}
+
+:root[data-dfws-style="nothing"] .dfws-input,
+:root[data-dfws-style="nothing"] .dfws-select,
+:root[data-dfws-style="nothing"] .dfws-textarea,
+:root[data-dfws-style="nothing"] .dfws-search {
+    background-color: var(--dfws-surface);
+    color: var(--dfws-text);
+    border: 1px solid var(--dfws-border);
+    border-radius: 12px;
+}
+
+:root[data-dfws-style="nothing"] .dfws-search .dfws-input,
+:root[data-dfws-style="nothing"] .dfws-search input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+:root[data-dfws-style="nothing"] .dfws-select option,
+:root[data-dfws-style="nothing"] .dfws-select optgroup {
+    background-color: var(--dfws-surface);
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="nothing"] .dfws-input:focus,
+:root[data-dfws-style="nothing"] .dfws-select:focus,
+:root[data-dfws-style="nothing"] .dfws-textarea:focus,
+:root[data-dfws-style="nothing"] .dfws-search:focus-within {
+    border-color: var(--dfws-accent);
+}
+
+/* Hardware Toggle Switch */
+:root[data-dfws-style="nothing"] .dfws-toggle {
+    background: var(--dfws-bg);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="nothing"] .dfws-toggle::after {
+    background: var(--dfws-text-secondary);
+}
+
+:root[data-dfws-style="nothing"] .dfws-toggle:checked {
+    background: var(--dfws-accent);
+    border-color: var(--dfws-accent);
+}
+
+:root[data-dfws-style="nothing"] .dfws-toggle:checked::after {
+    background: var(--dfws-accent-contrast);
+}
+
+/* Segmented Control */
+:root[data-dfws-style="nothing"] .dfws-segmented {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border);
+    border-radius: 12px;
+}
+
+:root[data-dfws-style="nothing"] .dfws-segmented-btn {
+    color: var(--dfws-text-secondary);
+    border-radius: 9px;
+}
+
+:root[data-dfws-style="nothing"] .dfws-segmented:not(.has-sliding-pill) .dfws-segmented-btn.is-active {
+    background: var(--dfws-accent);
+    color: var(--dfws-accent-contrast);
+}
+
+:root[data-dfws-style="nothing"] .dfws-segmented.has-sliding-pill .dfws-segmented-btn.is-active,
+:root[data-dfws-style="nothing"] .dfws-segmented.has-sliding-pill .dfws-segmented-btn.is-pill-hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--dfws-accent-contrast);
+}
+
+/* --------------------------------------------------------------------------
+   Modals, Switcher, Toasts & Settings
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="nothing"] .dfws-modal-overlay,
+:root[data-dfws-style="nothing"] .dfws-switcher-overlay {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+:root[data-dfws-style="nothing"][data-dfws-scheme="light"] .dfws-modal-overlay,
+:root[data-dfws-style="nothing"][data-dfws-scheme="light"] .dfws-switcher-overlay {
+    background: rgba(0, 0, 0, 0.36);
+}
+
+:root[data-dfws-style="nothing"] .dfws-modal,
+:root[data-dfws-style="nothing"] .dfws-switcher {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border-strong);
+    border-radius: 22px;
+}
+
+:root[data-dfws-style="nothing"] .dfws-lg-modal-backdrop {
+    display: none;
+}
+
+:root[data-dfws-style="nothing"] .dfws-switcher-item {
+    background: var(--dfws-surface);
+    border: 1px solid var(--dfws-border);
+    border-radius: 14px;
+}
+
+:root[data-dfws-style="nothing"] .dfws-switcher-item:hover {
+    border-color: var(--dfws-text);
+}
+
+:root[data-dfws-style="nothing"] .dfws-switcher-item--current {
+    border-color: var(--dfws-accent);
+    background: var(--dfws-surface-2);
+}
+
+:root[data-dfws-style="nothing"] .dfws-toast {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border-strong);
+    border-radius: 16px;
+    color: var(--dfws-text);
+    font-family: var(--dfws-font-mono);
+}
+
+:root[data-dfws-style="nothing"] .dfws-settings {
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="nothing"] .dfws-settings-row {
+    border-color: var(--dfws-border);
+}
+
+:root[data-dfws-style="nothing"] .dfws-preset-btn,
+:root[data-dfws-style="nothing"] .dfws-color-chip {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="nothing"] .dfws-preset-btn.is-active {
+    background: var(--dfws-text);
+    color: var(--dfws-bg);
+    border-color: var(--dfws-text);
+}
+
+/* Reduced motion disables glyph pulse */
+:root[data-dfws-style="nothing"][data-dfws-motion="reduced"] .dfws-brand-name::after,
+:root[data-dfws-style="nothing"][data-dfws-motion="reduced"] .dfws-card-title::after,
+:root[data-dfws-style="nothing"][data-dfws-motion="reduced"] .dfws-nav-item.is-active::after {
+    animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-dfws-style="nothing"]:not([data-dfws-motion="normal"]) .dfws-brand-name::after,
+    :root[data-dfws-style="nothing"]:not([data-dfws-motion="normal"]) .dfws-card-title::after,
+    :root[data-dfws-style="nothing"]:not([data-dfws-motion="normal"]) .dfws-nav-item.is-active::after {
+        animation: none !important;
+    }
+}

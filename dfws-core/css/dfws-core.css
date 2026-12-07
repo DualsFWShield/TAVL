@@ -1,0 +1,13 @@
+/* ==========================================================================
+   DFWS-Core — Master Stylesheet Barrel
+   Exact cascade order: tokens -> presets -> components -> interface styles.
+   ========================================================================== */
+
+@import "./dfws-tokens.css";
+@import "./themes/presets.css";
+@import "./dfws-components.css";
+@import "./themes/style-standard.css";
+@import "./themes/style-liquid-glass.css";
+@import "./themes/style-nothing.css";
+@import "./themes/style-flat.css";
+@import "./themes/style-neon.css";

@@ -1,0 +1,326 @@
+/* ==========================================================================
+   DFWS-Core — Interface Style: Standard
+   Balanced elevated surfaces, crisp borders, and translucent frosted chrome.
+   ========================================================================== */
+
+:root[data-dfws-style="standard"] .dfws-app {
+    background-color: var(--dfws-bg);
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="standard"] .dfws-main {
+    position: relative;
+    z-index: var(--dfws-z-base);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Chrome (Topbar, Bottombar, Floating Search)
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="standard"] .dfws-topbar,
+:root[data-dfws-style="standard"] .dfws-bottombar,
+:root[data-dfws-style="standard"] .dfws-search--floating {
+    background: var(--dfws-surface-glass);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid var(--dfws-border);
+    box-shadow: var(--dfws-shadow-md);
+}
+
+:root[data-dfws-style="standard"] .dfws-nav-pill,
+:root[data-dfws-style="standard"] .dfws-sliding-pill {
+    background: var(--dfws-accent-soft);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 32%, transparent);
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="standard"] .dfws-segmented .dfws-sliding-pill {
+    background: var(--dfws-accent);
+    border: none;
+    border-radius: calc(var(--dfws-radius-md) - 3px);
+    box-shadow: var(--dfws-shadow-sm);
+}
+
+:root[data-dfws-style="standard"] .dfws-nav-item {
+    color: var(--dfws-text-secondary);
+}
+
+:root[data-dfws-style="standard"] .dfws-nav-item.is-active,
+:root[data-dfws-style="standard"] .dfws-nav-item.is-pill-hover {
+    color: var(--dfws-accent);
+}
+
+/* --------------------------------------------------------------------------
+   Cards & Settings Containers
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="standard"] .dfws-card,
+:root[data-dfws-style="standard"] .dfws-settings-section {
+    background: var(--dfws-surface);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-card);
+    box-shadow: var(--dfws-shadow-sm);
+}
+
+:root[data-dfws-style="standard"] .dfws-card--interactive {
+    transition:
+        transform var(--dfws-duration-fast) var(--dfws-ease),
+        border-color var(--dfws-duration-fast) var(--dfws-ease),
+        background-color var(--dfws-duration-fast) var(--dfws-ease),
+        box-shadow var(--dfws-duration-fast) var(--dfws-ease);
+}
+
+:root[data-dfws-style="standard"] .dfws-card--interactive:hover {
+    transform: translateY(-2px);
+    background: var(--dfws-surface-hover);
+    border-color: var(--dfws-border-strong);
+    box-shadow: var(--dfws-shadow-md);
+}
+
+:root[data-dfws-style="standard"] .dfws-card-header {
+    border-bottom-color: var(--dfws-border);
+}
+
+:root[data-dfws-style="standard"] .dfws-card-eyebrow {
+    color: var(--dfws-text-muted);
+}
+
+:root[data-dfws-style="standard"] .dfws-card-title {
+    color: var(--dfws-text);
+}
+
+/* --------------------------------------------------------------------------
+   Pills, Badges & Controls
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="standard"] .dfws-pill {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border);
+    color: var(--dfws-text-secondary);
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="standard"] .dfws-pill--accent,
+:root[data-dfws-style="standard"] .dfws-pill--active {
+    background: var(--dfws-accent-soft);
+    border-color: color-mix(in srgb, var(--dfws-accent) 45%, transparent);
+    color: var(--dfws-accent);
+}
+
+:root[data-dfws-style="standard"] .dfws-badge {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border);
+    color: var(--dfws-text-secondary);
+}
+
+:root[data-dfws-style="standard"] .dfws-btn {
+    border-radius: var(--dfws-radius-md);
+}
+
+:root[data-dfws-style="standard"] .dfws-btn--primary {
+    background: var(--dfws-accent);
+    color: var(--dfws-accent-contrast);
+    border: 1px solid var(--dfws-accent);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--dfws-accent) 26%, transparent);
+}
+
+:root[data-dfws-style="standard"] .dfws-btn--secondary {
+    background: var(--dfws-surface-2);
+    color: var(--dfws-text);
+    border: 1px solid var(--dfws-border);
+}
+
+:root[data-dfws-style="standard"] .dfws-btn--secondary:hover {
+    background: var(--dfws-surface-hover);
+    border-color: var(--dfws-border-strong);
+}
+
+:root[data-dfws-style="standard"] .dfws-btn--ghost {
+    background: transparent;
+    color: var(--dfws-text-secondary);
+    border: 1px solid transparent;
+}
+
+:root[data-dfws-style="standard"] .dfws-btn--ghost:hover {
+    background: var(--dfws-surface-2);
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="standard"] .dfws-btn--danger {
+    background: color-mix(in srgb, var(--dfws-danger) 16%, transparent);
+    color: var(--dfws-danger);
+    border: 1px solid color-mix(in srgb, var(--dfws-danger) 42%, transparent);
+}
+
+:root[data-dfws-style="standard"] .dfws-btn--icon {
+    background: var(--dfws-surface-2);
+    color: var(--dfws-text);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="standard"] .dfws-input,
+:root[data-dfws-style="standard"] .dfws-select,
+:root[data-dfws-style="standard"] .dfws-textarea,
+:root[data-dfws-style="standard"] .dfws-search {
+    background: var(--dfws-surface-2);
+    color: var(--dfws-text);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-md);
+}
+
+:root[data-dfws-style="standard"] .dfws-search .dfws-input,
+:root[data-dfws-style="standard"] .dfws-search input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+:root[data-dfws-style="standard"] .dfws-input:focus,
+:root[data-dfws-style="standard"] .dfws-select:focus,
+:root[data-dfws-style="standard"] .dfws-textarea:focus,
+:root[data-dfws-style="standard"] .dfws-search:focus-within {
+    border-color: var(--dfws-accent);
+    box-shadow: 0 0 0 3px var(--dfws-accent-soft);
+}
+
+:root[data-dfws-style="standard"] .dfws-toggle {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border);
+}
+
+:root[data-dfws-style="standard"] .dfws-toggle:checked {
+    background: var(--dfws-accent);
+    border-color: var(--dfws-accent);
+}
+
+:root[data-dfws-style="standard"] .dfws-segmented {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-md);
+}
+
+:root[data-dfws-style="standard"] .dfws-segmented-btn {
+    color: var(--dfws-text-secondary);
+}
+
+:root[data-dfws-style="standard"] .dfws-segmented:not(.has-sliding-pill) .dfws-segmented-btn.is-active {
+    background: var(--dfws-accent);
+    color: var(--dfws-accent-contrast);
+}
+
+:root[data-dfws-style="standard"] .dfws-segmented.has-sliding-pill .dfws-segmented-btn.is-active,
+:root[data-dfws-style="standard"] .dfws-segmented.has-sliding-pill .dfws-segmented-btn.is-pill-hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--dfws-accent-contrast);
+}
+
+/* --------------------------------------------------------------------------
+   Modals, Switcher & Toasts
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="standard"] .dfws-modal-overlay,
+:root[data-dfws-style="standard"] .dfws-switcher-overlay {
+    background: rgba(0, 0, 0, 0.56);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+}
+
+:root[data-dfws-style="standard"][data-dfws-scheme="light"] .dfws-modal-overlay,
+:root[data-dfws-style="standard"][data-dfws-scheme="light"] .dfws-switcher-overlay {
+    background: rgba(20, 16, 12, 0.28);
+}
+
+:root[data-dfws-style="standard"] .dfws-modal,
+:root[data-dfws-style="standard"] .dfws-switcher {
+    background: var(--dfws-bg-elevated);
+    border: 1px solid var(--dfws-border-strong);
+    border-radius: var(--dfws-radius-lg);
+    box-shadow: var(--dfws-shadow-lg);
+}
+
+:root[data-dfws-style="standard"] .dfws-lg-modal-backdrop {
+    display: none;
+}
+
+:root[data-dfws-style="standard"] .dfws-switcher-item {
+    background: var(--dfws-surface);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-md);
+}
+
+:root[data-dfws-style="standard"] .dfws-switcher-item:hover {
+    background: var(--dfws-surface-hover);
+    border-color: var(--dfws-border-strong);
+}
+
+:root[data-dfws-style="standard"] .dfws-switcher-item--current {
+    border-color: var(--dfws-accent);
+    background: var(--dfws-accent-soft);
+}
+
+:root[data-dfws-style="standard"] .dfws-toast {
+    background: var(--dfws-bg-elevated);
+    border: 1px solid var(--dfws-border-strong);
+    box-shadow: var(--dfws-shadow-md);
+    border-radius: var(--dfws-radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   Settings Rows, Presets & Color Chips
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="standard"] .dfws-settings {
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="standard"] .dfws-settings-row {
+    border-color: var(--dfws-border);
+}
+
+:root[data-dfws-style="standard"] .dfws-preset-btn {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border);
+    color: var(--dfws-text);
+    border-radius: var(--dfws-radius-md);
+}
+
+:root[data-dfws-style="standard"] .dfws-preset-btn.is-active {
+    border-color: var(--dfws-accent);
+    background: var(--dfws-accent-soft);
+}
+
+:root[data-dfws-style="standard"] .dfws-color-chip {
+    background: var(--dfws-surface-2);
+    border: 1px solid var(--dfws-border);
+    border-radius: var(--dfws-radius-sm);
+}
+
+/* --------------------------------------------------------------------------
+   Performance & Accessibility Guards
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="standard"][data-dfws-perf="low"] .dfws-topbar,
+:root[data-dfws-style="standard"][data-dfws-perf="low"] .dfws-bottombar,
+:root[data-dfws-style="standard"][data-dfws-perf="low"] .dfws-search--floating,
+:root[data-dfws-style="standard"][data-dfws-perf="low"] .dfws-modal-overlay,
+:root[data-dfws-style="standard"][data-dfws-perf="low"] .dfws-switcher-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+    :root[data-dfws-style="standard"] .dfws-topbar,
+    :root[data-dfws-style="standard"] .dfws-bottombar,
+    :root[data-dfws-style="standard"] .dfws-search--floating {
+        background: var(--dfws-surface);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+}
+
+:root[data-dfws-style="standard"][data-dfws-motion="reduced"] .dfws-card--interactive:hover {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-dfws-style="standard"]:not([data-dfws-motion="normal"]) .dfws-card--interactive:hover {
+        transform: none;
+    }
+}

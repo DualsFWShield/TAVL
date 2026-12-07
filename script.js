@@ -246,43 +246,8 @@ document.addEventListener('DOMContentLoaded', () => {
     sidebarOverlay.addEventListener('click', closeDrawer);
 
     /* ==========================================================================
-       THEME MANAGEMENT
+       THEME MANAGEMENT (Handled by DFWS-Core via dfws-bridge.js)
        ========================================================================== */
-    function initTheme() {
-        const storedTheme = localStorage.getItem('theme');
-        const systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-        let theme = 'dark';
-        if (storedTheme) {
-            theme = storedTheme;
-        } else if (!systemPrefersDark) {
-            theme = 'light';
-        }
-
-        applyTheme(theme);
-    }
-
-    function applyTheme(theme) {
-        if (theme === 'light') {
-            document.documentElement.setAttribute('data-theme', 'light');
-            themeToggleBtn.textContent = '🌙'; // Moon to switch back to dark
-            themeToggleBtn.title = 'Passer en mode sombre';
-        } else {
-            document.documentElement.removeAttribute('data-theme');
-            themeToggleBtn.textContent = '☀'; // Sun to switch to light
-            themeToggleBtn.title = 'Passer en mode clair';
-        }
-        localStorage.setItem('theme', theme);
-    }
-
-    themeToggleBtn.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-        applyTheme(newTheme);
-    });
-
-    // Initialize immediately
-    initTheme();
 
     /* ==========================================================================
        STATE & VARIABLES (Session-based for multi-file support)
@@ -1023,7 +988,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             uploadSection.classList.add('hidden');
             fileTabsBar.classList.remove('hidden');
-            if (modeSwitcher) modeSwitcher.classList.remove('hidden');
+            if (modeSwitcher) {
+                modeSwitcher.classList.remove('hidden');
+                window.dfwsSyncPills?.();
+            }
 
             if (currentMode === 'post') {
                 splitView.classList.add('hidden');
@@ -3130,6 +3098,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (isMobile) {
             if (modeSwitcher && modeSwitcher.parentElement !== sidebar) {
                 sidebar.insertBefore(modeSwitcher, sidebarHeader);
+                window.dfwsSyncPills?.();
             }
             if (fileTabsBar && fileTabsBar.parentElement !== sidebar) {
                 sidebarHeader.before(fileTabsBar);
@@ -3137,6 +3106,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             if (modeSwitcher && modeSwitcher.parentElement === sidebar) {
                 appHeader.insertBefore(modeSwitcher, headerControls);
+                window.dfwsSyncPills?.();
             }
             if (fileTabsBar && fileTabsBar.parentElement === sidebar) {
                 mainContent.insertBefore(fileTabsBar, splitView);

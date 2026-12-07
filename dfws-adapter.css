@@ -1,0 +1,224 @@
+/* ==========================================================================
+   DFWS-Adapter for TAVL Tool
+   Maps TAVL's legacy CSS variables & surfaces onto DFWS-Core tokens & styles.
+   ========================================================================== */
+
+:root[data-dfws-app="tavl"] {
+    --dfws-z-backdrop: 890;
+    --dfws-z-modal: 900;
+    --dfws-z-switcher: 950;
+    --dfws-z-toast: 1000;
+
+    /* Alias TAVL legacy tokens to DFWS-Core canonical tokens */
+    --bg-color: var(--dfws-bg);
+    --bg-gradient: linear-gradient(145deg, var(--dfws-bg) 0%, var(--dfws-bg-elevated) 60%, var(--dfws-bg) 100%);
+    --surface-color: var(--dfws-surface);
+    --surface-solid: var(--dfws-surface-2);
+    --surface-hover: var(--dfws-surface-hover);
+
+    --primary-color: var(--dfws-accent);
+    --primary-light: var(--dfws-accent-secondary);
+    --primary-glow: var(--dfws-accent-soft);
+    --accent-color: var(--dfws-accent-secondary);
+
+    --text-primary: var(--dfws-text);
+    --text-secondary: var(--dfws-text-secondary);
+    --text-muted: var(--dfws-text-muted);
+
+    --border-color: var(--dfws-border);
+    --border-subtle: var(--dfws-border);
+
+    --success-color: var(--dfws-success);
+    --warning-color: var(--dfws-warning);
+    --danger-color: var(--dfws-danger);
+
+    --font-family: var(--dfws-font-main);
+    --glass-bg: var(--dfws-surface-glass);
+
+    --shadow-sm: var(--dfws-shadow-sm);
+    --shadow-md: var(--dfws-shadow-md);
+    --shadow-lg: var(--dfws-shadow-lg);
+
+    --radius-sm: var(--dfws-radius-sm);
+    --radius-md: var(--dfws-radius-md);
+    --radius-lg: var(--dfws-radius-lg);
+    --radius-xl: var(--dfws-radius-card);
+}
+
+:root[data-dfws-app="tavl"] body {
+    background: var(--bg-gradient);
+    background-color: var(--dfws-bg);
+    color: var(--dfws-text);
+    font-family: var(--dfws-font-main);
+    padding-top: var(--dfws-safe-top);
+    padding-bottom: var(--dfws-safe-bottom);
+    overflow-x: clip;
+}
+
+:root[data-dfws-app="tavl"] .app-container {
+    position: relative;
+    z-index: 1;
+}
+
+/* Primary button & active pill contrast with DFWS accent */
+:root[data-dfws-app="tavl"] .action-btn.primary,
+:root[data-dfws-app="tavl"] .pill-option.selected,
+:root[data-dfws-app="tavl"] .mode-tab.active,
+:root[data-dfws-app="tavl"] .modal-btn-primary,
+:root[data-dfws-app="tavl"] .fab-btn,
+:root[data-dfws-app="tavl"] .mobile-fab {
+    color: var(--dfws-accent-contrast);
+}
+
+/* Light scheme overrides (replacing legacy [data-theme="light"]) */
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] {
+    --modal-bg: rgba(0, 0, 0, 0.3);
+    --overlay-bg: rgba(0, 0, 0, 0.2);
+}
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .sidebar-item.active {
+    color: var(--dfws-accent);
+}
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] #search-input:focus {
+    background: var(--dfws-surface-2) !important;
+}
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .drop-zone {
+    background: color-mix(in srgb, var(--dfws-accent) 4%, transparent);
+    border-color: color-mix(in srgb, var(--dfws-accent) 28%, transparent);
+}
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .drop-zone:hover {
+    background: color-mix(in srgb, var(--dfws-accent) 8%, transparent);
+    border-color: var(--dfws-accent);
+}
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] input[type="text"],
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] input[type="number"],
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] input[type="date"],
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] textarea,
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .pill-group,
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .mode-switcher {
+    background: rgba(0, 0, 0, 0.04);
+}
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .mode-tab:hover {
+    background: rgba(0, 0, 0, 0.03);
+}
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .excel-card,
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .id-card,
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .anomaly-card,
+:root[data-dfws-app="tavl"][data-dfws-scheme="light"] .verification-card {
+    background: var(--dfws-surface);
+    border-color: var(--dfws-border);
+}
+
+/* ==========================================================================
+   Sliding Pill Integration (.mode-switcher)
+   ========================================================================== */
+:root[data-dfws-app="tavl"] .mode-switcher {
+    position: relative;
+    border-radius: var(--dfws-radius-pill);
+    padding: 4px;
+}
+:root[data-dfws-app="tavl"] .mode-switcher .mode-tab {
+    position: relative;
+    z-index: 1;
+    border-radius: var(--dfws-radius-pill);
+}
+:root[data-dfws-app="tavl"] .mode-switcher.has-sliding-pill .mode-tab.active,
+:root[data-dfws-app="tavl"] .mode-switcher.has-sliding-pill .mode-tab.is-pill-hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--dfws-text);
+}
+
+/* ==========================================================================
+   DFWS 5 Interface Styles
+   ========================================================================== */
+
+/* 1. Liquid Glass */
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .mode-switcher,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .file-tabs-bar,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .drop-zone,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .session-card,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .section-banner,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .sidebar,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .form-container,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .dashboard-panel,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .metric-card,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .excel-card,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .id-card,
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .modal-dialog {
+    background: var(--dfws-lg-surface-strong, var(--dfws-surface-glass)) !important;
+    border: 1px solid var(--dfws-lg-border-chrome, rgba(255, 255, 255, 0.14)) !important;
+    backdrop-filter: var(--dfws-lg-backdrop-filter, var(--dfws-lg-blur));
+    -webkit-backdrop-filter: var(--dfws-lg-backdrop-filter, var(--dfws-lg-blur));
+    box-shadow: var(--dfws-lg-specular, var(--dfws-lg-card-specular)), var(--dfws-lg-card-shadow);
+}
+
+:root[data-dfws-app="tavl"][data-dfws-style="liquid-glass"] .app-header {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+}
+
+/* 2. Nothing */
+:root[data-dfws-app="tavl"][data-dfws-style="nothing"] .sidebar,
+:root[data-dfws-app="tavl"][data-dfws-style="nothing"] .form-container,
+:root[data-dfws-app="tavl"][data-dfws-style="nothing"] .dashboard-panel,
+:root[data-dfws-app="tavl"][data-dfws-style="nothing"] .metric-card,
+:root[data-dfws-app="tavl"][data-dfws-style="nothing"] .excel-card,
+:root[data-dfws-app="tavl"][data-dfws-style="nothing"] .id-card,
+:root[data-dfws-app="tavl"][data-dfws-style="nothing"] .modal-dialog {
+    background: var(--dfws-surface);
+    border: 1px solid var(--dfws-border);
+    box-shadow: none;
+}
+
+/* 3. Flat */
+:root[data-dfws-app="tavl"][data-dfws-style="flat"] .sidebar,
+:root[data-dfws-app="tavl"][data-dfws-style="flat"] .form-container,
+:root[data-dfws-app="tavl"][data-dfws-style="flat"] .dashboard-panel,
+:root[data-dfws-app="tavl"][data-dfws-style="flat"] .metric-card,
+:root[data-dfws-app="tavl"][data-dfws-style="flat"] .excel-card,
+:root[data-dfws-app="tavl"][data-dfws-style="flat"] .id-card,
+:root[data-dfws-app="tavl"][data-dfws-style="flat"] .modal-dialog {
+    box-shadow: none !important;
+    border: 1px solid var(--dfws-border);
+}
+
+/* 4. Neon */
+:root[data-dfws-app="tavl"][data-dfws-style="neon"] .sidebar,
+:root[data-dfws-app="tavl"][data-dfws-style="neon"] .form-container,
+:root[data-dfws-app="tavl"][data-dfws-style="neon"] .dashboard-panel,
+:root[data-dfws-app="tavl"][data-dfws-style="neon"] .metric-card,
+:root[data-dfws-app="tavl"][data-dfws-style="neon"] .excel-card,
+:root[data-dfws-app="tavl"][data-dfws-style="neon"] .id-card,
+:root[data-dfws-app="tavl"][data-dfws-style="neon"] .modal-dialog {
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 45%, var(--dfws-border));
+    box-shadow: 0 0 18px color-mix(in srgb, var(--dfws-accent) 18%, transparent);
+}
+
+/* 5. Standard */
+:root[data-dfws-app="tavl"][data-dfws-style="standard"] .sidebar,
+:root[data-dfws-app="tavl"][data-dfws-style="standard"] .form-container,
+:root[data-dfws-app="tavl"][data-dfws-style="standard"] .dashboard-panel,
+:root[data-dfws-app="tavl"][data-dfws-style="standard"] .metric-card,
+:root[data-dfws-app="tavl"][data-dfws-style="standard"] .excel-card,
+:root[data-dfws-app="tavl"][data-dfws-style="standard"] .id-card,
+:root[data-dfws-app="tavl"][data-dfws-style="standard"] .modal-dialog {
+    background: var(--dfws-surface);
+    border: 1px solid var(--dfws-border);
+}
+
+/* Hide cross-app sync row if ever rendered */
+:root[data-dfws-app="tavl"] .dfws-settings-row:has([data-dfws-control="crossAppSync"]) {
+    display: none !important;
+}
+
+/* Mobile-first touch target guard */
+@media (max-width: 640px) {
+    :root[data-dfws-app="tavl"] #theme-toggle,
+    :root[data-dfws-app="tavl"] .dfws-fab-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}

@@ -1,0 +1,330 @@
+/* ==========================================================================
+   DFWS-Core — Interface Style: Neon
+   Luminous accent halos, glowing borders, and electric interactive feedback.
+   ========================================================================== */
+
+:root[data-dfws-style="neon"] .dfws-app {
+    background-color: var(--dfws-bg);
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="neon"] .dfws-main {
+    position: relative;
+    z-index: var(--dfws-z-base);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Chrome with Neon Halo
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="neon"] .dfws-topbar {
+    background: color-mix(in srgb, var(--dfws-surface) 88%, transparent);
+    backdrop-filter: blur(14px) saturate(150%);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 46%, transparent);
+    box-shadow:
+        0 0 20px color-mix(in srgb, var(--dfws-accent) 18%, transparent),
+        0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+:root[data-dfws-style="neon"] .dfws-bottombar,
+:root[data-dfws-style="neon"] .dfws-search--floating {
+    background: color-mix(in srgb, var(--dfws-surface) 90%, transparent);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 52%, transparent);
+    box-shadow:
+        0 0 24px color-mix(in srgb, var(--dfws-accent) 26%, transparent),
+        0 8px 26px rgba(0, 0, 0, 0.55);
+}
+
+:root[data-dfws-style="neon"] .dfws-nav-pill,
+:root[data-dfws-style="neon"] .dfws-sliding-pill {
+    background: color-mix(in srgb, var(--dfws-accent) 20%, transparent);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 68%, transparent);
+    box-shadow:
+        0 0 14px color-mix(in srgb, var(--dfws-accent) 42%, transparent),
+        inset 0 0 10px color-mix(in srgb, var(--dfws-accent) 18%, transparent);
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="neon"] .dfws-nav-item {
+    color: var(--dfws-text-secondary);
+}
+
+:root[data-dfws-style="neon"] .dfws-nav-item.is-active,
+:root[data-dfws-style="neon"] .dfws-nav-item.is-pill-hover {
+    color: var(--dfws-accent);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--dfws-accent) 55%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Cards & Settings Sections
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="neon"] .dfws-card,
+:root[data-dfws-style="neon"] .dfws-settings-section {
+    background: var(--dfws-surface);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 44%, var(--dfws-border));
+    border-radius: var(--dfws-radius-card);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--dfws-accent) 20%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-card--interactive {
+    transition:
+        transform var(--dfws-duration-fast) var(--dfws-ease),
+        border-color var(--dfws-duration-fast) var(--dfws-ease),
+        box-shadow var(--dfws-duration-fast) var(--dfws-ease);
+}
+
+:root[data-dfws-style="neon"] .dfws-card--interactive:hover {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--dfws-accent) 82%, transparent);
+    box-shadow:
+        0 0 24px color-mix(in srgb, var(--dfws-accent) 38%, transparent),
+        0 0 10px color-mix(in srgb, var(--dfws-accent-secondary) 22%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-card-header {
+    border-bottom: 1px solid color-mix(in srgb, var(--dfws-accent) 26%, var(--dfws-border));
+}
+
+:root[data-dfws-style="neon"] .dfws-card-eyebrow {
+    color: var(--dfws-accent);
+}
+
+:root[data-dfws-style="neon"] .dfws-card-title {
+    color: var(--dfws-text);
+}
+
+/* --------------------------------------------------------------------------
+   Pills, Badges, Buttons & Form Inputs
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="neon"] .dfws-pill,
+:root[data-dfws-style="neon"] .dfws-badge {
+    background: color-mix(in srgb, var(--dfws-surface-2) 90%, transparent);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 34%, var(--dfws-border));
+    color: var(--dfws-text-secondary);
+}
+
+:root[data-dfws-style="neon"] .dfws-pill--accent,
+:root[data-dfws-style="neon"] .dfws-pill--active {
+    background: color-mix(in srgb, var(--dfws-accent) 18%, transparent);
+    border-color: color-mix(in srgb, var(--dfws-accent) 70%, transparent);
+    color: var(--dfws-accent);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--dfws-accent) 30%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn {
+    border-radius: var(--dfws-radius-md);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--primary {
+    background: var(--dfws-accent);
+    border: 1px solid var(--dfws-accent);
+    color: var(--dfws-accent-contrast);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--dfws-accent) 55%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--primary:hover {
+    box-shadow: 0 0 26px color-mix(in srgb, var(--dfws-accent) 75%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--secondary {
+    background: var(--dfws-surface-2);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 40%, var(--dfws-border));
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--secondary:hover {
+    border-color: var(--dfws-accent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--dfws-accent) 28%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--ghost {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--dfws-text-secondary);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--ghost:hover {
+    color: var(--dfws-accent);
+    background: color-mix(in srgb, var(--dfws-accent) 10%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--danger {
+    background: color-mix(in srgb, var(--dfws-danger) 18%, transparent);
+    border: 1px solid color-mix(in srgb, var(--dfws-danger) 65%, transparent);
+    color: var(--dfws-danger);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--dfws-danger) 35%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--icon {
+    background: var(--dfws-surface-2);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 42%, var(--dfws-border));
+    color: var(--dfws-text);
+    border-radius: var(--dfws-radius-pill);
+}
+
+:root[data-dfws-style="neon"] .dfws-btn--icon:hover {
+    border-color: var(--dfws-accent);
+    color: var(--dfws-accent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--dfws-accent) 36%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-input,
+:root[data-dfws-style="neon"] .dfws-select,
+:root[data-dfws-style="neon"] .dfws-textarea,
+:root[data-dfws-style="neon"] .dfws-search {
+    background: var(--dfws-surface-2);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 32%, var(--dfws-border));
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="neon"] .dfws-search .dfws-input,
+:root[data-dfws-style="neon"] .dfws-search input {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+:root[data-dfws-style="neon"] .dfws-input:focus,
+:root[data-dfws-style="neon"] .dfws-select:focus,
+:root[data-dfws-style="neon"] .dfws-textarea:focus,
+:root[data-dfws-style="neon"] .dfws-search:focus-within {
+    border-color: var(--dfws-accent);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--dfws-accent) 36%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-toggle {
+    background: var(--dfws-surface-2);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 36%, var(--dfws-border));
+}
+
+:root[data-dfws-style="neon"] .dfws-toggle:checked {
+    background: var(--dfws-accent);
+    border-color: var(--dfws-accent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--dfws-accent) 55%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-segmented {
+    background: var(--dfws-surface-2);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 36%, var(--dfws-border));
+}
+
+:root[data-dfws-style="neon"] .dfws-segmented-btn {
+    color: var(--dfws-text-secondary);
+}
+
+:root[data-dfws-style="neon"] .dfws-segmented:not(.has-sliding-pill) .dfws-segmented-btn.is-active {
+    background: var(--dfws-accent);
+    color: var(--dfws-accent-contrast);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--dfws-accent) 50%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-segmented.has-sliding-pill .dfws-segmented-btn.is-active,
+:root[data-dfws-style="neon"] .dfws-segmented.has-sliding-pill .dfws-segmented-btn.is-pill-hover {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--dfws-accent);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--dfws-accent) 55%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Modals, Switcher, Toasts & Settings
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="neon"] .dfws-modal-overlay,
+:root[data-dfws-style="neon"] .dfws-switcher-overlay {
+    background: rgba(4, 2, 10, 0.68);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+:root[data-dfws-style="neon"][data-dfws-scheme="light"] .dfws-modal-overlay,
+:root[data-dfws-style="neon"][data-dfws-scheme="light"] .dfws-switcher-overlay {
+    background: rgba(20, 16, 24, 0.30);
+}
+
+:root[data-dfws-style="neon"] .dfws-modal,
+:root[data-dfws-style="neon"] .dfws-switcher {
+    background: var(--dfws-bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 62%, transparent);
+    border-radius: var(--dfws-radius-lg);
+    box-shadow:
+        0 0 32px color-mix(in srgb, var(--dfws-accent) 28%, transparent),
+        0 20px 60px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-dfws-style="neon"] .dfws-lg-modal-backdrop {
+    display: none;
+}
+
+:root[data-dfws-style="neon"] .dfws-switcher-item {
+    background: var(--dfws-surface);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 32%, var(--dfws-border));
+}
+
+:root[data-dfws-style="neon"] .dfws-switcher-item:hover {
+    border-color: var(--dfws-accent);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--dfws-accent) 32%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-switcher-item--current {
+    border-color: var(--dfws-accent);
+    background: var(--dfws-accent-soft);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--dfws-accent) 40%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-toast {
+    background: var(--dfws-bg-elevated);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 55%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--dfws-accent) 30%, transparent);
+}
+
+:root[data-dfws-style="neon"] .dfws-settings {
+    color: var(--dfws-text);
+}
+
+:root[data-dfws-style="neon"] .dfws-settings-row {
+    border-color: color-mix(in srgb, var(--dfws-accent) 24%, var(--dfws-border));
+}
+
+:root[data-dfws-style="neon"] .dfws-preset-btn,
+:root[data-dfws-style="neon"] .dfws-color-chip {
+    background: var(--dfws-surface-2);
+    border: 1px solid color-mix(in srgb, var(--dfws-accent) 30%, var(--dfws-border));
+}
+
+:root[data-dfws-style="neon"] .dfws-preset-btn.is-active {
+    border-color: var(--dfws-accent);
+    background: var(--dfws-accent-soft);
+    box-shadow: 0 0 16px color-mix(in srgb, var(--dfws-accent) 36%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Light Scheme, Low Performance & Reduced Motion Adjustments
+   -------------------------------------------------------------------------- */
+:root[data-dfws-style="neon"][data-dfws-scheme="light"] .dfws-card,
+:root[data-dfws-style="neon"][data-dfws-scheme="light"] .dfws-settings-section,
+:root[data-dfws-style="neon"][data-dfws-scheme="light"] .dfws-modal,
+:root[data-dfws-style="neon"][data-dfws-scheme="light"] .dfws-switcher {
+    box-shadow: 0 0 16px color-mix(in srgb, var(--dfws-accent) 20%, transparent), var(--dfws-shadow-sm);
+}
+
+:root[data-dfws-style="neon"][data-dfws-perf="low"] .dfws-topbar,
+:root[data-dfws-style="neon"][data-dfws-perf="low"] .dfws-bottombar,
+:root[data-dfws-style="neon"][data-dfws-perf="low"] .dfws-search--floating,
+:root[data-dfws-style="neon"][data-dfws-perf="low"] .dfws-modal-overlay,
+:root[data-dfws-style="neon"][data-dfws-perf="low"] .dfws-switcher-overlay {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+:root[data-dfws-style="neon"][data-dfws-motion="reduced"] .dfws-card--interactive:hover {
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root[data-dfws-style="neon"]:not([data-dfws-motion="normal"]) .dfws-card--interactive:hover {
+        transform: none;
+    }
+}

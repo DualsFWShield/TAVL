@@ -1,12 +1,25 @@
-const CACHE_NAME = 'tavl-cache-v2';
+const CACHE_NAME = 'tavl-cache-v3';
 const ASSETS_TO_CACHE = [
     './',
     './index.html',
     './style.css',
+    './dfws-adapter.css',
+    './dfws-bridge.js',
     './script.js',
+    './exceljs.min.js',
     './manifest.json',
-    'https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js',
-    'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap'
+    './dfws-core/css/dfws-core.css',
+    './dfws-core/css/dfws-tokens.css',
+    './dfws-core/css/dfws-components.css',
+    './dfws-core/css/themes/presets.css',
+    './dfws-core/css/themes/style-standard.css',
+    './dfws-core/css/themes/style-liquid-glass.css',
+    './dfws-core/css/themes/style-nothing.css',
+    './dfws-core/css/themes/style-flat.css',
+    './dfws-core/css/themes/style-neon.css',
+    './dfws-core/js/dfws-bootstrap.js',
+    './dfws-core/js/dfws-engine.js',
+    './dfws-core/js/dfws-shell.js'
 ];
 
 // Install Event - Cache assets

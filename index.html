@@ -1,9 +1,14 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html
+    lang="fr"
+    data-dfws-app="tavl"
+    data-dfws-default-style="liquid-glass"
+    data-dfws-default-preset="iris-void"
+>
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>TAVL Tool</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0a0c13">
@@ -14,10 +19,10 @@
     <meta name="apple-mobile-web-app-title" content="TAVL">
     <link rel="apple-touch-icon" href="https://placehold.co/192x192/0f172a/ffffff/png?text=TAVL">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="dfws-core/js/dfws-bootstrap.js"></script>
+    <link rel="stylesheet" href="dfws-core/css/dfws-core.css">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="dfws-adapter.css">
     <script src="exceljs.min.js"></script>
 </head>
 
@@ -39,7 +44,7 @@
                 <button class="mode-tab" id="mode-identity-btn">🏷️ Cartes d'identité</button>
             </div>
             <div class="header-controls">
-                <button class="action-btn secondary" id="theme-toggle" title="Changer de thème">☀</button>
+                <button class="action-btn secondary" id="theme-toggle" title="Apparence & Thème DFWS" aria-label="Apparence et thème">🎨</button>
                 <button class="action-btn primary" id="export-xlsx-btn">
                     <span>📥 Exporter</span>
                 </button>
@@ -347,6 +352,7 @@
     </div>
 
     <script src="script.js"></script>
+    <script type="module" src="dfws-bridge.js"></script>
 </body>
 
 </html>

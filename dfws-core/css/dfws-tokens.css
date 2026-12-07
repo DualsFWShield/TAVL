@@ -1,0 +1,217 @@
+/* ==========================================================================
+   DFWS-Core — Design System Tokens (Canonical --dfws-* Contract)
+   Loaded first in dfws-core.css cascade.
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* ----------------------------------------------------------------------
+       Safe Area & Chrome Geometry
+       ---------------------------------------------------------------------- */
+    --dfws-safe-top: env(safe-area-inset-top, 0px);
+    --dfws-safe-right: env(safe-area-inset-right, 0px);
+    --dfws-safe-bottom: env(safe-area-inset-bottom, 0px);
+    --dfws-safe-left: env(safe-area-inset-left, 0px);
+    --dfws-topbar-height: 56px;
+    --dfws-bottombar-height: 64px;
+    --dfws-content-max: 1280px;
+
+    /* ----------------------------------------------------------------------
+       Z-Index Scale
+       ---------------------------------------------------------------------- */
+    --dfws-z-base: 1;
+    --dfws-z-chrome: 120;
+    --dfws-z-backdrop: 190;
+    --dfws-z-modal: 200;
+    --dfws-z-switcher: 240;
+    --dfws-z-toast: 300;
+
+    /* ----------------------------------------------------------------------
+       Color Tokens (Default: Dark Gold)
+       ---------------------------------------------------------------------- */
+    --dfws-bg: #0a0a0a;
+    --dfws-bg-elevated: #101012;
+    --dfws-surface: #141414;
+    --dfws-surface-hover: #1f1f1f;
+    --dfws-surface-2: #1b1b1e;
+    --dfws-surface-glass: rgba(20, 20, 24, 0.78);
+    --dfws-border: #2d2d2d;
+    --dfws-border-strong: rgba(255, 255, 255, 0.18);
+
+    --dfws-text: #ffffff;
+    --dfws-text-secondary: #a0a0a0;
+    --dfws-text-muted: #73737a;
+
+    --dfws-accent: #FFC000;
+    --dfws-accent-secondary: #FF9900;
+    --dfws-accent-contrast: #0a0a0a;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 16%, transparent);
+
+    --dfws-success: #2ecc71;
+    --dfws-warning: #f59e0b;
+    --dfws-danger: #e74c3c;
+    --dfws-info: #38bdf8;
+
+    /* ----------------------------------------------------------------------
+       Typography & Scale
+       ---------------------------------------------------------------------- */
+    --dfws-font-main: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --dfws-font-display: "Outfit", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --dfws-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --dfws-scale: 1;
+
+    /* ----------------------------------------------------------------------
+       Shape, Grid, Spacing & Elevation
+       ---------------------------------------------------------------------- */
+    --dfws-radius-card: 16px;
+    --dfws-radius-sm: 8px;
+    --dfws-radius-md: 12px;
+    --dfws-radius-lg: 20px;
+    --dfws-radius-pill: 999px;
+
+    --dfws-grid-min: 175px;
+    --dfws-grid-gap: 14px;
+
+    --dfws-space-xs: 6px;
+    --dfws-space-sm: 10px;
+    --dfws-space-md: 16px;
+    --dfws-space-lg: 24px;
+    --dfws-space-xl: 32px;
+
+    --dfws-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+    --dfws-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.38);
+    --dfws-shadow-lg: 0 20px 54px rgba(0, 0, 0, 0.52);
+
+    /* ----------------------------------------------------------------------
+       Motion & Timing
+       ---------------------------------------------------------------------- */
+    --dfws-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --dfws-spring: cubic-bezier(0.32, 1.18, 0.45, 1);
+    --dfws-duration-fast: 150ms;
+    --dfws-duration-base: 240ms;
+}
+
+/* Light Color Scheme Elevation & Contrast Defaults */
+:root[data-dfws-scheme="light"] {
+    color-scheme: light;
+    --dfws-surface-glass: rgba(255, 255, 255, 0.78);
+    --dfws-border-strong: rgba(28, 25, 23, 0.22);
+    --dfws-shadow-sm: 0 2px 8px rgba(20, 16, 12, 0.08);
+    --dfws-shadow-md: 0 8px 24px rgba(20, 16, 12, 0.12);
+    --dfws-shadow-lg: 0 20px 54px rgba(20, 16, 12, 0.18);
+}
+
+/* --------------------------------------------------------------------------
+   Scale, Radius & Density Attribute Modifiers
+   -------------------------------------------------------------------------- */
+:root[data-dfws-scale="sm"] {
+    --dfws-scale: 0.92;
+}
+
+:root[data-dfws-scale="md"] {
+    --dfws-scale: 1;
+}
+
+:root[data-dfws-scale="lg"] {
+    --dfws-scale: 1.1;
+}
+
+:root[data-dfws-radius="sharp"] {
+    --dfws-radius-card: 8px;
+    --dfws-radius-sm: 4px;
+    --dfws-radius-md: 6px;
+    --dfws-radius-lg: 10px;
+}
+
+:root[data-dfws-radius="default"] {
+    --dfws-radius-card: 16px;
+    --dfws-radius-sm: 8px;
+    --dfws-radius-md: 12px;
+    --dfws-radius-lg: 20px;
+}
+
+:root[data-dfws-radius="round"] {
+    --dfws-radius-card: 24px;
+    --dfws-radius-sm: 10px;
+    --dfws-radius-md: 16px;
+    --dfws-radius-lg: 28px;
+}
+
+:root[data-dfws-density="compact"] {
+    --dfws-grid-min: 145px;
+    --dfws-grid-gap: 10px;
+}
+
+:root[data-dfws-density="normal"] {
+    --dfws-grid-min: 175px;
+    --dfws-grid-gap: 14px;
+}
+
+:root[data-dfws-density="comfortable"] {
+    --dfws-grid-min: 220px;
+    --dfws-grid-gap: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Base Document Reset & Focus Accessibility
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: calc(16px * var(--dfws-scale, 1));
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--dfws-bg);
+    color: var(--dfws-text);
+    font-family: var(--dfws-font-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+    outline: 2px solid var(--dfws-accent);
+    outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Guards (Attribute & OS Preference)
+   -------------------------------------------------------------------------- */
+:root[data-dfws-motion="reduced"] {
+    --dfws-duration-fast: 0.01ms;
+    --dfws-duration-base: 0.01ms;
+}
+
+:root[data-dfws-motion="reduced"] *,
+:root[data-dfws-motion="reduced"] *::before,
+:root[data-dfws-motion="reduced"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root:not([data-dfws-motion="normal"]) {
+        --dfws-duration-fast: 0.01ms;
+        --dfws-duration-base: 0.01ms;
+    }
+
+    :root:not([data-dfws-motion="normal"]) *,
+    :root:not([data-dfws-motion="normal"]) *::before,
+    :root:not([data-dfws-motion="normal"]) *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}

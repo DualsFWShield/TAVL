@@ -1,0 +1,349 @@
+/* ==========================================================================
+   DFWS-Core — Color Presets
+   Defines all 14 canonical [data-dfws-preset="..."] palettes.
+   Loaded after dfws-tokens.css and before dfws-components.css.
+   ========================================================================== */
+
+/* 1. Dark Gold (Default) */
+:root[data-dfws-preset="dark-gold"] {
+    --dfws-bg: #0a0a0a;
+    --dfws-bg-elevated: #101012;
+    --dfws-surface: #141414;
+    --dfws-surface-hover: #1f1f1f;
+    --dfws-surface-2: #1b1b1e;
+    --dfws-surface-glass: rgba(20, 20, 22, 0.78);
+    --dfws-border: #2d2d2d;
+    --dfws-border-strong: #45454a;
+    --dfws-text: #ffffff;
+    --dfws-text-secondary: #a0a0a0;
+    --dfws-text-muted: #73737a;
+    --dfws-accent: #FFC000;
+    --dfws-accent-secondary: #FF9900;
+    --dfws-accent-contrast: #0a0a0a;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 16%, transparent);
+    --dfws-success: #2ecc71;
+    --dfws-warning: #f59e0b;
+    --dfws-danger: #e74c3c;
+    --dfws-info: #38bdf8;
+}
+
+/* 2. Deep Ocean */
+:root[data-dfws-preset="deep-ocean"] {
+    --dfws-bg: #020b14;
+    --dfws-bg-elevated: #05121f;
+    --dfws-surface: #081828;
+    --dfws-surface-hover: #0e2440;
+    --dfws-surface-2: #0b1e33;
+    --dfws-surface-glass: rgba(8, 24, 40, 0.78);
+    --dfws-border: #1a3a5c;
+    --dfws-border-strong: #2b598a;
+    --dfws-text: #cce5ff;
+    --dfws-text-secondary: #6699cc;
+    --dfws-text-muted: #4b77a3;
+    --dfws-accent: #00bcd4;
+    --dfws-accent-secondary: #0097a7;
+    --dfws-accent-contrast: #021018;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 16%, transparent);
+    --dfws-success: #26a69a;
+    --dfws-warning: #fbbf24;
+    --dfws-danger: #ef5350;
+    --dfws-info: #38bdf8;
+}
+
+/* 3. OLED Pitch Black */
+:root[data-dfws-preset="oled"] {
+    --dfws-bg: #000000;
+    --dfws-bg-elevated: #060608;
+    --dfws-surface: #0a0a0a;
+    --dfws-surface-hover: #141414;
+    --dfws-surface-2: #111114;
+    --dfws-surface-glass: rgba(10, 10, 12, 0.84);
+    --dfws-border: #1e1e22;
+    --dfws-border-strong: #32323a;
+    --dfws-text: #ffffff;
+    --dfws-text-secondary: #94949c;
+    --dfws-text-muted: #66666e;
+    --dfws-accent: #FFC000;
+    --dfws-accent-secondary: #FF9900;
+    --dfws-accent-contrast: #000000;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 16%, transparent);
+    --dfws-success: #2ecc71;
+    --dfws-warning: #f59e0b;
+    --dfws-danger: #e74c3c;
+    --dfws-info: #38bdf8;
+}
+
+/* 4. Cyberpunk Neon */
+:root[data-dfws-preset="cyberpunk"] {
+    --dfws-bg: #0a0014;
+    --dfws-bg-elevated: #0f001f;
+    --dfws-surface: #140028;
+    --dfws-surface-hover: #1e003c;
+    --dfws-surface-2: #190033;
+    --dfws-surface-glass: rgba(20, 0, 40, 0.78);
+    --dfws-border: #3d1a5c;
+    --dfws-border-strong: #632d94;
+    --dfws-text: #e0d0ff;
+    --dfws-text-secondary: #9a88bd;
+    --dfws-text-muted: #6d5b8f;
+    --dfws-accent: #ff00ff;
+    --dfws-accent-secondary: #00ffff;
+    --dfws-accent-contrast: #0a0014;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 18%, transparent);
+    --dfws-success: #00ff88;
+    --dfws-warning: #ffbe0b;
+    --dfws-danger: #ff0044;
+    --dfws-info: #00ffff;
+}
+
+/* 5. Forest */
+:root[data-dfws-preset="forest"] {
+    --dfws-bg: #0a110a;
+    --dfws-bg-elevated: #0e170e;
+    --dfws-surface: #111c11;
+    --dfws-surface-hover: #1a2e1a;
+    --dfws-surface-2: #152415;
+    --dfws-surface-glass: rgba(17, 28, 17, 0.78);
+    --dfws-border: #2d3d2d;
+    --dfws-border-strong: #435c43;
+    --dfws-text: #d4e8d4;
+    --dfws-text-secondary: #7fa07f;
+    --dfws-text-muted: #5b785b;
+    --dfws-accent: #8bc34a;
+    --dfws-accent-secondary: #4caf50;
+    --dfws-accent-contrast: #081208;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 16%, transparent);
+    --dfws-success: #66bb6a;
+    --dfws-warning: #fbc02d;
+    --dfws-danger: #ef5350;
+    --dfws-info: #4dd0e1;
+}
+
+/* 6. Blood Red */
+:root[data-dfws-preset="blood"] {
+    --dfws-bg: #0a0000;
+    --dfws-bg-elevated: #120303;
+    --dfws-surface: #1a0505;
+    --dfws-surface-hover: #2a0a0a;
+    --dfws-surface-2: #220707;
+    --dfws-surface-glass: rgba(26, 5, 5, 0.78);
+    --dfws-border: #3d1a1a;
+    --dfws-border-strong: #5e2828;
+    --dfws-text: #ffcccc;
+    --dfws-text-secondary: #b88282;
+    --dfws-text-muted: #825656;
+    --dfws-accent: #ff3333;
+    --dfws-accent-secondary: #cc0000;
+    --dfws-accent-contrast: #ffffff;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 18%, transparent);
+    --dfws-success: #4caf50;
+    --dfws-warning: #ff9800;
+    --dfws-danger: #ff0000;
+    --dfws-info: #ff8a80;
+}
+
+/* 7. Sunset */
+:root[data-dfws-preset="sunset"] {
+    --dfws-bg: #120808;
+    --dfws-bg-elevated: #180b09;
+    --dfws-surface: #1e0e0a;
+    --dfws-surface-hover: #2d1810;
+    --dfws-surface-2: #26130d;
+    --dfws-surface-glass: rgba(30, 14, 10, 0.78);
+    --dfws-border: #3d2219;
+    --dfws-border-strong: #5e3528;
+    --dfws-text: #ffe0cc;
+    --dfws-text-secondary: #b08060;
+    --dfws-text-muted: #825b42;
+    --dfws-accent: #ff6b35;
+    --dfws-accent-secondary: #e64a19;
+    --dfws-accent-contrast: #140602;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 17%, transparent);
+    --dfws-success: #66bb6a;
+    --dfws-warning: #ffb300;
+    --dfws-danger: #d32f2f;
+    --dfws-info: #ffab91;
+}
+
+/* 8. Mousse Claire (Light) */
+:root[data-dfws-preset="light"] {
+    --dfws-bg: #f5f2eb;
+    --dfws-bg-elevated: #fbf9f5;
+    --dfws-surface: #ffffff;
+    --dfws-surface-hover: #ebe5d8;
+    --dfws-surface-2: #f0ece2;
+    --dfws-surface-glass: rgba(255, 255, 255, 0.76);
+    --dfws-border: #ddd5c5;
+    --dfws-border-strong: #bfb39d;
+    --dfws-text: #1c1917;
+    --dfws-text-secondary: #57534e;
+    --dfws-text-muted: #78716c;
+    --dfws-accent: #d97706;
+    --dfws-accent-secondary: #b45309;
+    --dfws-accent-contrast: #ffffff;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 14%, transparent);
+    --dfws-success: #16a34a;
+    --dfws-warning: #d97706;
+    --dfws-danger: #dc2626;
+    --dfws-info: #0284c7;
+}
+
+/* 9. Abbaye Trappiste */
+:root[data-dfws-preset="trappist"] {
+    --dfws-bg: #120d0a;
+    --dfws-bg-elevated: #17110d;
+    --dfws-surface: #1d1510;
+    --dfws-surface-hover: #2a1e16;
+    --dfws-surface-2: #241a13;
+    --dfws-surface-glass: rgba(29, 21, 16, 0.78);
+    --dfws-border: #3a2a1e;
+    --dfws-border-strong: #57402e;
+    --dfws-text: #f7ede2;
+    --dfws-text-secondary: #b8a089;
+    --dfws-text-muted: #87725e;
+    --dfws-accent: #d4a843;
+    --dfws-accent-secondary: #b8860b;
+    --dfws-accent-contrast: #120d0a;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 16%, transparent);
+    --dfws-success: #4caf50;
+    --dfws-warning: #e09f3e;
+    --dfws-danger: #e05252;
+    --dfws-info: #90cdf4;
+}
+
+/* 10. Houblon IPA */
+:root[data-dfws-preset="ipa"] {
+    --dfws-bg: #09120c;
+    --dfws-bg-elevated: #0d1911;
+    --dfws-surface: #122016;
+    --dfws-surface-hover: #1a2f20;
+    --dfws-surface-2: #16281b;
+    --dfws-surface-glass: rgba(18, 32, 22, 0.78);
+    --dfws-border: #233d2b;
+    --dfws-border-strong: #355c41;
+    --dfws-text: #ecfdf5;
+    --dfws-text-secondary: #86a791;
+    --dfws-text-muted: #5b7a66;
+    --dfws-accent: #a3e635;
+    --dfws-accent-secondary: #65a30d;
+    --dfws-accent-contrast: #09120c;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 16%, transparent);
+    --dfws-success: #22c55e;
+    --dfws-warning: #eab308;
+    --dfws-danger: #ef4444;
+    --dfws-info: #34d399;
+}
+
+/* 11. Nordic Frost */
+:root[data-dfws-preset="nord"] {
+    --dfws-bg: #2e3440;
+    --dfws-bg-elevated: #353b49;
+    --dfws-surface: #3b4252;
+    --dfws-surface-hover: #434c5e;
+    --dfws-surface-2: #404859;
+    --dfws-surface-glass: rgba(59, 66, 82, 0.78);
+    --dfws-border: #4c566a;
+    --dfws-border-strong: #616e88;
+    --dfws-text: #eceff4;
+    --dfws-text-secondary: #d8dee9;
+    --dfws-text-muted: #9aa5b8;
+    --dfws-accent: #88c0d0;
+    --dfws-accent-secondary: #81a1c1;
+    --dfws-accent-contrast: #2e3440;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 18%, transparent);
+    --dfws-success: #a3be8c;
+    --dfws-warning: #ebcb8b;
+    --dfws-danger: #bf616a;
+    --dfws-info: #5e81ac;
+}
+
+/* 12. Imperial Stout */
+:root[data-dfws-preset="stout"] {
+    --dfws-bg: #0e0907;
+    --dfws-bg-elevated: #140d0a;
+    --dfws-surface: #1a120e;
+    --dfws-surface-hover: #281b15;
+    --dfws-surface-2: #211611;
+    --dfws-surface-glass: rgba(26, 18, 14, 0.78);
+    --dfws-border: #38251d;
+    --dfws-border-strong: #54382c;
+    --dfws-text: #f5ebe0;
+    --dfws-text-secondary: #a89080;
+    --dfws-text-muted: #786559;
+    --dfws-accent: #e09f3e;
+    --dfws-accent-secondary: #9e2a2b;
+    --dfws-accent-contrast: #0e0907;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 16%, transparent);
+    --dfws-success: #52b788;
+    --dfws-warning: #e09f3e;
+    --dfws-danger: #e63946;
+    --dfws-info: #94d2bd;
+}
+
+/* 13. Nothing OS (Authentic DFWMeteo Red #D71920) */
+:root[data-dfws-preset="nothing"] {
+    --dfws-bg: #000000;
+    --dfws-bg-elevated: #0a0a0a;
+    --dfws-surface: #121212;
+    --dfws-surface-hover: #222222;
+    --dfws-surface-2: #1A1A1A;
+    --dfws-surface-glass: rgba(18, 18, 18, 0.92);
+    --dfws-border: #262626;
+    --dfws-border-strong: #333333;
+    --dfws-text: #ffffff;
+    --dfws-text-secondary: rgba(255, 255, 255, 0.7);
+    --dfws-text-muted: rgba(255, 255, 255, 0.45);
+    --dfws-accent: #D71920;
+    --dfws-accent-secondary: #ffffff;
+    --dfws-accent-contrast: #ffffff;
+    --dfws-accent-soft: rgba(215, 25, 32, 0.16);
+    --dfws-success: #ffffff;
+    --dfws-warning: #ffffff;
+    --dfws-danger: #D71920;
+    --dfws-info: #ffffff;
+}
+
+:root[data-dfws-preset="nothing"][data-dfws-scheme="light"] {
+    --dfws-bg: #FFFFFF;
+    --dfws-bg-elevated: #FAFAFA;
+    --dfws-surface: #F5F5F5;
+    --dfws-surface-hover: #E0E0E0;
+    --dfws-surface-2: #EAEAEA;
+    --dfws-surface-glass: rgba(245, 245, 245, 0.92);
+    --dfws-border: #D4D4D4;
+    --dfws-border-strong: #A3A3A3;
+    --dfws-text: #000000;
+    --dfws-text-secondary: #555555;
+    --dfws-text-muted: #777777;
+    --dfws-accent: #D71920;
+    --dfws-accent-secondary: #000000;
+    --dfws-accent-contrast: #ffffff;
+    --dfws-accent-soft: rgba(215, 25, 32, 0.12);
+    --dfws-success: #000000;
+    --dfws-warning: #000000;
+    --dfws-danger: #D71920;
+    --dfws-info: #000000;
+}
+
+/* 14. Iris Void (from DFWatch Cinematic Void Design System) */
+:root[data-dfws-preset="iris-void"] {
+    --dfws-bg: #08080f;
+    --dfws-bg-elevated: #0e0e18;
+    --dfws-surface: #13131f;
+    --dfws-surface-hover: #1a1a28;
+    --dfws-surface-2: #222233;
+    --dfws-surface-glass: rgba(14, 14, 24, 0.76);
+    --dfws-border: rgba(255, 255, 255, 0.10);
+    --dfws-border-strong: rgba(255, 255, 255, 0.18);
+    --dfws-text: #f0f0f5;
+    --dfws-text-secondary: #a1a1b8;
+    --dfws-text-muted: #8b8ba7;
+    --dfws-accent: #8b5cf6;
+    --dfws-accent-secondary: #22d3ee;
+    --dfws-accent-contrast: #ffffff;
+    --dfws-accent-soft: color-mix(in srgb, var(--dfws-accent) 18%, transparent);
+    --dfws-success: #34d399;
+    --dfws-warning: #fbbf24;
+    --dfws-danger: #ef4444;
+    --dfws-info: #22d3ee;
+}
